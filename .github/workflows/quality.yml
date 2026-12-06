@@ -25,6 +25,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -36,6 +37,8 @@ jobs:
         run: npm audit --audit-level=high
       - name: Build static site
         run: npm run build
+      - name: Verify static output against CSP
+        run: python3 scripts/verify-csp.py
       - name: Set up Go for secret scan
         uses: actions/setup-go@v7
         with:
