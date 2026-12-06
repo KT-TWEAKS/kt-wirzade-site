@@ -371,7 +371,9 @@
   function fallbackCopy(text, btn) {
     var textarea = document.createElement("textarea");
     textarea.value = text;
-    textarea.style.cssText = "position:fixed;left:-9999px;top:-9999px;";
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+    textarea.style.top = "-9999px";
     document.body.appendChild(textarea);
     textarea.select();
     try {
