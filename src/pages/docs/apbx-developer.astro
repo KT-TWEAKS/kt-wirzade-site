@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 ---
 
@@ -13,7 +14,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
     <p class="lead">Ferramenta separada que abre qualquer arquivo <code>.apbx</code> e mostra exatamente o que ele faz — antes de você aplicar.</p>
   </header>
 
-  <div class="callout info" style="margin-bottom:24px"><i class="fas fa-clock"></i><div><b>Em breve.</b> O APBX Developer sera disponibilizado em um repositorio separado. Fique de olho no GitHub da <a href="https://github.com/KT-TWEAKS" target="_blank">KT-TWEAKS</a>.</div></div>
+  <div class="callout info" style="margin-bottom:24px"><Icon name="fa-clock" /><div><b>Em breve.</b> O APBX Developer sera disponibilizado em um repositorio separado. Fique de olho no GitHub da <a href="https://github.com/KT-TWEAKS" target="_blank">KT-TWEAKS</a>.</div></div>
 
   <h2>Por que usar</h2>
   <p>Playbooks são pacotes com instruções poderosas: editar registro, parar serviços, substituir arquivos e executar comandos. Com o APBX Developer você <strong>não aplica às cegas</strong>: inspeciona tudo primeiro e decide com informação.</p>
@@ -39,7 +40,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
     <li>Confira se ações de rollback estão bem definidas para seus usuários.</li>
   </ul>
 
-  <div class="callout success"><i class="fas fa-shield-halved"></i><div><b>Transparência total:</b> auditoria prévia + hash SHA-256 publicados pelo autor = aplicação confiável.</div></div>
+  <div class="callout success"><Icon name="fa-shield-halved" /><div><b>Transparência total:</b> auditoria prévia + hash SHA-256 publicados pelo autor = aplicação confiável.</div></div>
 
   <h2>Fluxo recomendado</h2>
   <ol>
@@ -50,7 +51,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
   </ol>
 
   <nav class="pager">
-    <a href="/docs/modo-iso"><span class="dir">Anterior</span><i class="fas fa-arrow-left"></i> <span class="name">Modo ISO</span></a>
-    <a class="next" href="/docs/seguranca"><span class="dir">Próximo</span><span class="name">Antivírus &amp; segurança <i class="fas fa-arrow-right"></i></span></a>
+    <a href="/docs/modo-iso"><span class="dir">Anterior</span><Icon name="fa-arrow-left" /> <span class="name">Modo ISO</span></a>
+    <a class="next" href="/docs/seguranca"><span class="dir">Próximo</span><span class="name">Antivírus &amp; segurança <Icon name="fa-arrow-right" /></span></a>
   </nav>
 </DocsLayout>

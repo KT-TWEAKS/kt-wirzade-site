@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 ---
 
@@ -13,36 +14,32 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
     <p class="lead">Toolkit para Windows com playbooks APBX, revisão antes da execução, histórico local e recuperação. Esta documentação cobre o fluxo público, instalação, uso diário e segurança.</p>
   </header>
 
-  <div class="callout info"><i class="fas fa-route"></i><div><b>Comece pelo fluxo APBX.</b> O catálogo público ajuda a encontrar e conferir a release; o KT WIRZADE abre o arquivo e mostra o que será feito. <a href="/docs/fluxo-apbx">Abrir mapa interativo</a>.</div></div>
+  <div class="callout info"><Icon name="fa-route" /><div><b>Comece pelo fluxo APBX.</b> O catálogo público ajuda a encontrar e conferir a release; o KT WIRZADE abre o arquivo e mostra o que será feito. <a href="/docs/fluxo-apbx">Abrir mapa interativo</a>.</div></div>
 
   <h2>O que é o KT WIRZADE?</h2>
   <p>O <strong>KT WIRZADE</strong> é um gerenciador de playbooks para Windows: você carrega um arquivo <code>.apbx</code>, confere o que será feito e decide se quer aplicar. A interface organiza requisitos, avisos, ações, progresso e histórico para que a operação não seja uma caixa-preta.</p>
 
   <div class="card-grid">
-    <span class="doc-card">
-      <i class="big fas fa-rotate-left"></i>
-      <h4>Rollback real</h4>
-      <p>Registro, serviços e arquivos guardam o estado anterior antes de cada mudança.</p>
-      <span class="go">Saiba mais <i class="fas fa-arrow-right"></i></span>
-    </span>
-    <span class="doc-card">
-      <i class="big fas fa-language"></i>
-      <h4>100% em PT-BR</h4>
-      <p>Interface, logs e diálogos traduzidos — com inglês opcional.</p>
-      <span class="go">Saiba mais <i class="fas fa-arrow-right"></i></span>
-    </span>
-    <span class="doc-card">
-      <i class="big fas fa-compact-disc"></i>
-      <h4>Modo ISO amplo</h4>
-      <p>Windows 11, Windows 10 ou qualquer ISO local sua.</p>
-      <span class="go">Saiba mais <i class="fas fa-arrow-right"></i></span>
-    </span>
-    <span class="doc-card">
-      <i class="big fas fa-database"></i>
-      <h4>Cache offline</h4>
-      <p>Reaplique playbooks sem internet, com verificação SHA-256.</p>
-      <span class="go">Saiba mais <i class="fas fa-arrow-right"></i></span>
-    </span>
+    <a class="doc-card" href="/docs/rollback">
+      <Icon name="fa-rotate-left" className="big" />
+      <h3>Recuperação</h3><p>Veja quais operações são recuperáveis e o que depende de snapshot.</p>
+      <span class="go">Entender o rollback <Icon name="fa-arrow-right" /></span>
+    </a>
+    <a class="doc-card" href="/docs/instalar-playbooks">
+      <Icon name="fa-cubes" className="big" />
+      <h3>Instalar playbooks</h3><p>Do download à revisão do pacote, com as confirmações que você deve verificar.</p>
+      <span class="go">Abrir guia de instalação <Icon name="fa-arrow-right" /></span>
+    </a>
+    <a class="doc-card" href="/docs/modo-iso">
+      <Icon name="fa-compact-disc" className="big" />
+      <h3>Modo ISO</h3><p>Confira os requisitos de imagens Windows 10, Windows 11 e ISOs locais.</p>
+      <span class="go">Ver compatibilidade <Icon name="fa-arrow-right" /></span>
+    </a>
+    <a class="doc-card" href="/docs/seguranca">
+      <Icon name="fa-shield-halved" className="big" />
+      <h3>Origem e integridade</h3><p>Como ler os avisos e verificar o arquivo antes de usar.</p>
+      <span class="go">Abrir guia de segurança <Icon name="fa-arrow-right" /></span>
+    </a>
   </div>
 
   <h2>Requisitos</h2>
@@ -62,13 +59,13 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
     <div class="step-item"><div class="step-n"></div><div class="step-body"><h4>Encontre no catálogo</h4><p>Use o <a href="https://kt-tweaks-apbx.vercel.app" target="_blank" rel="noopener">catálogo APBX público</a> para pesquisar, comparar e baixar uma release verificada.</p></div></div>
     <div class="step-item"><div class="step-n"></div><div class="step-body"><h4>Confira as opções</h4><p>Veja exatamente o que será feito antes de aplicar — com atenção ao hash, aos avisos e às ações descritas.</p></div></div>
     <div class="step-item"><div class="step-n"></div><div class="step-body"><h4>Aplique pelo app</h4><p>Arraste o <code>.apbx</code>, acompanhe o log e reinicie ao final.</p></div></div>
-    <div class="step-item"><div class="step-n"></div><div class="step-body"><h4>Se precisar, reverta</h4><p>O <a href="/docs/rollback">rollback</a> desfaz registro, serviços e arquivos com um clique.</p></div></div>
+    <div class="step-item"><div class="step-n"></div><div class="step-body"><h4>Se precisar, reverta</h4><p>O <a href="/docs/rollback">rollback</a> só recupera mudanças com suporte e estado anterior disponível.</p></div></div>
   </div>
 
-  <div class="callout info"><i class="fas fa-circle-info"></i><div><b>Novo no AME Wizard?</b> Comece por <a href="/docs/instalar-playbooks">Instalar playbooks</a> — o guia cobre tudo do download à aplicação. Para estudar o código, veja a <a href="/docs/developer">guia developer pública</a>.</div></div>
+  <div class="callout info"><Icon name="fa-circle-info" /><div><b>Novo no AME Wizard?</b> Comece por <a href="/docs/instalar-playbooks">Instalar playbooks</a> — o guia cobre tudo do download à aplicação. Para estudar o código, veja a <a href="/docs/developer">guia developer pública</a>.</div></div>
 
   <nav class="pager">
     <span></span>
-    <a class="next" href="/docs/instalar-playbooks"><span class="dir">Próximo</span><span class="name">Instalar playbooks <i class="fas fa-arrow-right"></i></span></a>
+    <a class="next" href="/docs/instalar-playbooks"><span class="dir">Próximo</span><span class="name">Instalar playbooks <Icon name="fa-arrow-right" /></span></a>
   </nav>
 </DocsLayout>

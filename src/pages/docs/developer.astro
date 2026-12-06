@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 ---
 
@@ -9,18 +10,18 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
 >
   <div class="crumbs"><a href="/">Site</a> / <a href="/docs">Docs</a> / Guia developer</div>
   <header class="page-header">
-    <p class="eyebrow"><i class="fas fa-code-branch"></i> CÓDIGO ABERTO / KT TWEAKS</p>
+    <p class="eyebrow"><Icon name="fa-code-branch" /> CÓDIGO ABERTO / KT TWEAKS</p>
     <h1>Desenvolver o KT WIRZADE</h1>
     <p class="lead">Uma visão prática da arquitetura, do fluxo de execução e dos cuidados para contribuir com o toolkit de playbooks do Windows.</p>
   </header>
 
-  <div class="callout info"><i class="fab fa-github"></i><div><b>Fonte pública.</b> O código, issues e pull requests estão no <a href="https://github.com/KT-TWEAKS/KT-WIRZADE" target="_blank" rel="noopener">repositório oficial KT-TWEAKS/KT-WIRZADE</a>. Esta página documenta o produto público; detalhes de licença e registro permanecem fora da superfície pública.</div></div>
+  <div class="callout info"><Icon name="fa-github" /><div><b>Fonte pública.</b> O código, issues e pull requests estão no <a href="https://github.com/KT-TWEAKS/KT-WIRZADE" target="_blank" rel="noopener">repositório oficial KT-TWEAKS/KT-WIRZADE</a>. Esta página documenta o produto público; detalhes de licença e registro permanecem fora da superfície pública.</div></div>
 
   <div class="flow-tabs" role="tablist" aria-label="Guia de desenvolvimento">
-    <button class="flow-tab active" type="button" role="tab" aria-selected="true" data-flow-tab="0"><i class="fas fa-sitemap"></i> Arquitetura</button>
-    <button class="flow-tab" type="button" role="tab" aria-selected="false" data-flow-tab="1"><i class="fas fa-diagram-project"></i> Motor</button>
-    <button class="flow-tab" type="button" role="tab" aria-selected="false" data-flow-tab="2"><i class="fas fa-shield-halved"></i> Segurança</button>
-    <button class="flow-tab" type="button" role="tab" aria-selected="false" data-flow-tab="3"><i class="fas fa-hammer"></i> Contribuir</button>
+    <button class="flow-tab active" type="button" role="tab" aria-selected="true" data-flow-tab="0"><Icon name="fa-sitemap" /> Arquitetura</button>
+    <button class="flow-tab" type="button" role="tab" aria-selected="false" data-flow-tab="1"><Icon name="fa-diagram-project" /> Motor</button>
+    <button class="flow-tab" type="button" role="tab" aria-selected="false" data-flow-tab="2"><Icon name="fa-shield-halved" /> Segurança</button>
+    <button class="flow-tab" type="button" role="tab" aria-selected="false" data-flow-tab="3"><Icon name="fa-hammer" /> Contribuir</button>
   </div>
 
   <section class="flow-tab-panel" data-flow-panel="0">
@@ -29,8 +30,8 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
 
   <section class="flow-tab-panel" data-flow-panel="1" hidden>
     <h2>Do arquivo ao histórico</h2><p>Um playbook <code>.apbx</code> entra como intenção declarativa. O motor lê, valida, apresenta opções e só então executa cada ação suportada, registrando o resultado.</p>
-    <div class="dev-pipeline"><span><i class="fas fa-file-code"></i><b>.apbx</b><small>entrada</small></span><i class="fas fa-arrow-right"></i><span><i class="fas fa-list-check"></i><b>parse + validate</b><small>regras</small></span><i class="fas fa-arrow-right"></i><span><i class="fas fa-user-check"></i><b>revisão</b><small>confirmação</small></span><i class="fas fa-arrow-right"></i><span><i class="fas fa-gears"></i><b>ações</b><small>execução</small></span><i class="fas fa-arrow-right"></i><span><i class="fas fa-clock-rotate-left"></i><b>rollback</b><small>histórico</small></span></div>
-    <div class="code-block dev-code"><div class="code-head"><span>playbook.conf</span><button class="copy-btn" type="button"><i class="fas fa-copy"></i> Copiar</button></div><pre><code>!registryValue:
+    <div class="dev-pipeline"><span><Icon name="fa-file-code" /><b>.apbx</b><small>entrada</small></span><Icon name="fa-arrow-right" /><span><Icon name="fa-list-check" /><b>parse + validate</b><small>regras</small></span><Icon name="fa-arrow-right" /><span><Icon name="fa-user-check" /><b>revisão</b><small>confirmação</small></span><Icon name="fa-arrow-right" /><span><Icon name="fa-gears" /><b>ações</b><small>execução</small></span><Icon name="fa-arrow-right" /><span><Icon name="fa-clock-rotate-left" /><b>rollback</b><small>histórico</small></span></div>
+    <div class="code-block dev-code"><div class="code-head"><span>playbook.conf</span><button class="copy-btn" type="button"><Icon name="fa-copy" /> Copiar</button></div><pre><code>!registryValue:
   path: HKLM\\Software\\Policies
   value: AllowTelemetry
   data: 0
@@ -43,7 +44,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
 
   <section class="flow-tab-panel" data-flow-panel="2" hidden>
     <h2>Segurança é parte do contrato</h2><p>Contribuições devem manter as fronteiras já documentadas: ações explícitas, caminhos confinados, downloads verificáveis e comunicação elevada autenticada.</p>
-    <div class="dev-security-grid"><article><i class="fas fa-folder-tree"></i><h3>Confinamento</h3><p>Includes ficam limitados ao diretório de configuração, com proteção contra ciclos, links externos e profundidade excessiva.</p></article><article><i class="fas fa-download"></i><h3>Downloads</h3><p>Origem, destino, tamanho e, quando fornecido, SHA-256 são validados antes do uso.</p></article><article><i class="fas fa-key"></i><h3>IPC protegido</h3><p>O canal entre usuário, administrador e TrustedInstaller usa segredo aleatório, ACL e HMAC.</p></article><article><i class="fas fa-file-shield"></i><h3>Falhas visíveis</h3><p>Erros ficam registrados como falhas; hash confere integridade, não substitui assinatura Authenticode.</p></article></div>
+    <div class="dev-security-grid"><article><Icon name="fa-folder-tree" /><h3>Confinamento</h3><p>Includes ficam limitados ao diretório de configuração, com proteção contra ciclos, links externos e profundidade excessiva.</p></article><article><Icon name="fa-download" /><h3>Downloads</h3><p>Origem, destino, tamanho e, quando fornecido, SHA-256 são validados antes do uso.</p></article><article><Icon name="fa-key" /><h3>IPC protegido</h3><p>O canal entre usuário, administrador e TrustedInstaller usa segredo aleatório, ACL e HMAC.</p></article><article><Icon name="fa-file-shield" /><h3>Falhas visíveis</h3><p>Erros ficam registrados como falhas; hash confere integridade, não substitui assinatura Authenticode.</p></article></div>
   </section>
 
   <section class="flow-tab-panel" data-flow-panel="3" hidden>
@@ -51,7 +52,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
     <ol class="dev-steps"><li><b>Prepare</b><span>Windows 10/11 x64, Visual Studio Build Tools com MSBuild, .NET Framework Dev Packs 4.7.2 e 4.8, além do NuGet.</span></li><li><b>Compile</b><span>No clone público, execute <code>.scriptsuild-release.ps1</code> em um PowerShell do Windows.</span></li><li><b>Confira</b><span>O processo gera o executável, manifest e <code>SHA256SUMS.txt</code> dentro de <code>artifacts/</code>.</span></li><li><b>Contribua</b><span>Abra uma issue ou pull request explicando o cenário, versão do Windows e impacto da mudança.</span></li></ol>
   </section>
 
-  <div class="callout warning"><i class="fas fa-triangle-exclamation"></i><div><b>Limites importantes.</b> Rollback não desfaz automaticamente remoção de aplicativos/pacotes, comandos arbitrários ou operações sem backup. Consulte <a href="/docs/rollback">Rollback</a> e <a href="/docs/seguranca">Segurança</a> antes de criar novas ações.</div></div>
+  <div class="callout warning"><Icon name="fa-triangle-exclamation" /><div><b>Limites importantes.</b> Rollback não desfaz automaticamente remoção de aplicativos/pacotes, comandos arbitrários ou operações sem backup. Consulte <a href="/docs/rollback">Rollback</a> e <a href="/docs/seguranca">Segurança</a> antes de criar novas ações.</div></div>
 
-  <nav class="pager"><a href="/docs/apbx-developer"><span class="dir">Anterior</span><i class="fas fa-arrow-left"></i> <span class="name">APBX Developer</span></a><a class="next" href="/docs/faq"><span class="dir">Próximo</span><span class="name">FAQ &amp; suporte <i class="fas fa-arrow-right"></i></span></a></nav>
+  <nav class="pager"><a href="/docs/apbx-developer"><span class="dir">Anterior</span><Icon name="fa-arrow-left" /> <span class="name">APBX Developer</span></a><a class="next" href="/docs/faq"><span class="dir">Próximo</span><span class="name">FAQ &amp; suporte <Icon name="fa-arrow-right" /></span></a></nav>
 </DocsLayout>

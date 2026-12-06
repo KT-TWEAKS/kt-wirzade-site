@@ -5,6 +5,7 @@ interface Props {
   ogDescription?: string;
   themeColor?: string;
   favicon?: string;
+  defaultAtmosphere?: boolean;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   ogDescription,
   themeColor = '#0a0612',
   favicon = '/img/logo-new.png',
+  defaultAtmosphere = true,
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, 'https://kt-wirzade-site.vercel.app').toString();
 const socialImage = 'https://kt-wirzade-site.vercel.app/img/kt-tweaks-banner.png';
@@ -43,13 +45,12 @@ const socialImage = 'https://kt-wirzade-site.vercel.app/img/kt-tweaks-banner.png
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <slot name="head" />
 </head>
 <body>
 <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
-<canvas class="kt-atmosphere" data-kt-atmosphere aria-hidden="true"></canvas>
+{defaultAtmosphere && <canvas class="kt-atmosphere" data-kt-atmosphere aria-hidden="true"></canvas>}
 <slot />
-<script type="module" src="/js/kt-atmosphere.js"></script>
+{defaultAtmosphere && <script is:inline type="module" src="/js/kt-atmosphere.js"></script>}
 </body>
 </html>

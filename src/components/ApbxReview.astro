@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+
+const changes = [
+  {
+    icon: 'fa-list-check',
+    type: 'Registro',
+    title: 'Alterar uma opção do Windows',
+    detail: 'Na revisão, confira qual chave recebe o novo valor e se a alteração vale para o usuário ou para a máquina inteira.',
+  },
+  {
+    icon: 'fa-gears',
+    type: 'Serviço',
+    title: 'Mudar a inicialização de um serviço',
+    detail: 'Confira o nome do serviço, o modo de inicialização solicitado e o que depende dele antes de aplicar.',
+  },
+];
+---
+
+<article class="apbx-review" aria-labelledby="apbx-review-title" data-reveal="right">
+  <header class="apbx-review-header">
+    <div>
+      <p>Exemplo de playbook</p>
+      <h3 id="apbx-review-title">Mudanças para revisar</h3>
+    </div>
+    <Icon name="fa-file-code" className="apbx-review-file" />
+  </header>
+  <div class="apbx-review-list">
+    {changes.map((change) => (
+      <details class="apbx-review-item">
+        <summary>
+          <Icon name={change.icon} className="apbx-review-symbol" />
+          <span class="apbx-review-label">
+            <small>{change.type}</small>
+            <strong>{change.title}</strong>
+          </span>
+          <svg class="apbx-review-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <p>{change.detail}</p>
+      </details>
+    ))}
+  </div>
+</article>

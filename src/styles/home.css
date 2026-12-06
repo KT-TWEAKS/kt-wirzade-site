@@ -420,7 +420,7 @@ button { font: inherit; }
   background: var(--green);
 }
 
-.code-foot i.fas {
+.code-foot i.kt-icon {
   width: auto;
   height: auto;
   margin-right: 5px;
