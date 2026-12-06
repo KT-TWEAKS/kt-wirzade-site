@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 ---
 
@@ -35,7 +36,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
     </tbody>
   </table>
 
-  <div class="callout warn"><i class="fas fa-triangle-exclamation"></i><div><b>Limites honestos:</b> rollback cobre o que o playbook declara como ações rastreáveis. Scripts arbitrários podem ter efeitos fora do escopo. Sempre mantenha um ponto de restauração do Windows.</div></div>
+  <div class="callout warn"><Icon name="fa-triangle-exclamation" /><div><b>Limites honestos:</b> rollback cobre o que o playbook declara como ações rastreáveis. Scripts arbitrários podem ter efeitos fora do escopo. Sempre mantenha um ponto de restauração do Windows.</div></div>
 
   <h2>Sessões e limpeza</h2>
   <ul>
@@ -52,7 +53,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
   </ol>
 
   <nav class="pager">
-    <a href="/docs/instalar-playbooks"><span class="dir">Anterior</span><i class="fas fa-arrow-left"></i> <span class="name">Instalar playbooks</span></a>
-    <a class="next" href="/docs/modo-iso"><span class="dir">Próximo</span><span class="name">Modo ISO <i class="fas fa-arrow-right"></i></span></a>
+    <a href="/docs/instalar-playbooks"><span class="dir">Anterior</span><Icon name="fa-arrow-left" /> <span class="name">Instalar playbooks</span></a>
+    <a class="next" href="/docs/modo-iso"><span class="dir">Próximo</span><span class="name">Modo ISO <Icon name="fa-arrow-right" /></span></a>
   </nav>
 </DocsLayout>

@@ -203,3 +203,15 @@ body{text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
 .skip-link{position:fixed;top:8px;left:12px;z-index:1000;padding:10px 14px;border:1px solid rgba(96,165,250,.65);border-radius:9px;color:#fff;background:#120d1e;box-shadow:0 12px 34px rgba(0,0,0,.45);font:700 11px/1 var(--fm);transform:translateY(-150%);transition:transform .18s ease}
 .skip-link:focus{transform:translateY(0);outline:none}
 :where(a,button,input,summary):focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+
+/* WIRZADE docs share the product’s restrained surfaces and local icons. */
+.docs-shell .kt-icon, .layout .kt-icon { color: inherit; }
+.brand-badge img { display: block; width: 30px; height: 30px; object-fit: contain; }
+.nav-link .kt-icon { opacity: .9; }
+.doc-card .big { font-size: 1.28rem; }
+a.doc-card:focus-visible, a.nav-link:focus-visible, .menu-toggle:focus-visible {
+  outline: 2px solid #d4baff;
+  outline-offset: 3px;
+}
+a.doc-card:hover { border-color: #a78cdd; }
+.doc-card h3 { font-size: 1.07rem; line-height: 1.35; letter-spacing: -.01em; margin: .5rem 0 .2rem; }

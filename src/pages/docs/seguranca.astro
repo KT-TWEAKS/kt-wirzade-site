@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 ---
 
@@ -15,7 +16,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
 
   <h2>Por que o antivírus acusa?</h2>
   <p>Playbooks alteram <strong>registro, serviços e arquivos do sistema</strong>. Para um antivírus, esse comportamento é idêntico ao de malware (persistência, modificação de configuração). Por isso o alerta é genérico: ele não sabe a intenção — só o comportamento.</p>
-  <div class="callout info"><i class="fas fa-circle-info"></i><div><b>Um alerta isolado não determina a intenção do arquivo.</b> Use o hash, a procedência e a análise das ações em conjunto. O <a href="/docs/fluxo-apbx">fluxo APBX</a> mostra onde cada conferência entra.</div></div>
+  <div class="callout info"><Icon name="fa-circle-info" /><div><b>Um alerta isolado não determina a intenção do arquivo.</b> Use o hash, a procedência e a análise das ações em conjunto. O <a href="/docs/fluxo-apbx">fluxo APBX</a> mostra onde cada conferência entra.</div></div>
 
   <h2>Camadas de verificação</h2>
   <table class="doc-table">
@@ -38,10 +39,10 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
     <li>Aplique, teste, e use rollback se algo ficar estranho.</li>
   </ol>
 
-  <div class="callout danger"><i class="fas fa-triangle-exclamation"></i><div><b>Não reduza a proteção apenas para fazer um arquivo executar.</b> Se a origem, o hash ou o relatório não coincidirem, interrompa o uso e reporte o pacote.</div></div>
+  <div class="callout danger"><Icon name="fa-triangle-exclamation" /><div><b>Não reduza a proteção apenas para fazer um arquivo executar.</b> Se a origem, o hash ou o relatório não coincidirem, interrompa o uso e reporte o pacote.</div></div>
 
   <nav class="pager">
-    <a href="/docs/modo-iso"><span class="dir">Anterior</span><i class="fas fa-arrow-left"></i> <span class="name">Modo ISO</span></a>
-    <a class="next" href="/docs/faq"><span class="dir">Próximo</span><span class="name">FAQ &amp; suporte <i class="fas fa-arrow-right"></i></span></a>
+    <a href="/docs/modo-iso"><span class="dir">Anterior</span><Icon name="fa-arrow-left" /> <span class="name">Modo ISO</span></a>
+    <a class="next" href="/docs/faq"><span class="dir">Próximo</span><span class="name">FAQ &amp; suporte <Icon name="fa-arrow-right" /></span></a>
   </nav>
 </DocsLayout>

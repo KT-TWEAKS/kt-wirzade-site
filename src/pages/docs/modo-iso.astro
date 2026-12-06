@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 ---
 
@@ -35,12 +36,12 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
   <h2>Versão não suportada? Bypass opcional</h2>
   <p>Aplicar um playbook feito para outra versão do Windows normalmente é bloqueado. O KT WIRZADE oferece um <strong>bypass opcional</strong>: o app mostra quais builds são oficialmente suportadas e os riscos, mas permite continuar por sua conta.</p>
 
-  <div class="callout danger"><i class="fas fa-triangle-exclamation"></i><div><b>Use o bypass com consciência.</b> Ações podem falhar ou se comportar diferente fora das builds suportadas. Prefira um playbook compatível com sua versão.</div></div>
+  <div class="callout danger"><Icon name="fa-triangle-exclamation" /><div><b>Use o bypass com consciência.</b> Ações podem falhar ou se comportar diferente fora das builds suportadas. Prefira um playbook compatível com sua versão.</div></div>
 
-  <div class="callout info"><i class="fas fa-circle-info"></i><div><b>Dica:</b> para testar sem risco, use o modo ISO numa máquina virtual antes de aplicar no sistema real.</div></div>
+  <div class="callout info"><Icon name="fa-circle-info" /><div><b>Dica:</b> para testar sem risco, use o modo ISO numa máquina virtual antes de aplicar no sistema real.</div></div>
 
   <nav class="pager">
-    <a href="/docs/rollback"><span class="dir">Anterior</span><i class="fas fa-arrow-left"></i> <span class="name">Rollback</span></a>
-    <a class="next" href="/docs/seguranca"><span class="dir">Próximo</span><span class="name">Antivírus &amp; segurança <i class="fas fa-arrow-right"></i></span></a>
+    <a href="/docs/rollback"><span class="dir">Anterior</span><Icon name="fa-arrow-left" /> <span class="name">Rollback</span></a>
+    <a class="next" href="/docs/seguranca"><span class="dir">Próximo</span><span class="name">Antivírus &amp; segurança <Icon name="fa-arrow-right" /></span></a>
   </nav>
 </DocsLayout>

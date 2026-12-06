@@ -1,8 +1,13 @@
 ---
+import { release } from '../data/release';
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ApbxReview from '../components/ApbxReview.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/home.css';
+import PortfolioAtmosphere from '../components/PortfolioAtmosphere.astro';
+import KelvenSignature from '../components/KelvenSignature.astro';
 
 const principles = [
   { number: '01', title: 'Detectar', text: 'O painel lê o estado atual antes de sugerir qualquer mudança.', icon: 'fa-crosshairs' },
@@ -37,6 +42,7 @@ const capabilities = [
   title="KT WIRZADE — Windows mais claro, reversível e seu"
   description="KT WIRZADE é um toolkit aberto para entender, ajustar e recuperar o Windows 10 e 11 usando playbooks APBX, validação e histórico local."
   ogDescription="Entenda o que muda no Windows antes de aplicar. Playbooks APBX, validação, snapshots e recuperação local."
+  defaultAtmosphere={false}
 >
   <Fragment slot="meta">
     <meta name="keywords" content="KT WIRZADE, KT TWEAKS, APBX, Windows, rollback, playbooks, segurança">
@@ -44,107 +50,129 @@ const capabilities = [
     <meta name="robots" content="index, follow">
   </Fragment>
 
-  <div class="site-page">
-    <canvas id="platinum-webgl" class="platinum-webgl" aria-hidden="true"></canvas>
-    <div class="platinum-vignette" aria-hidden="true"></div>
-    <div class="platinum-grid-overlay" aria-hidden="true"></div>
-    <div class="ambient-scene" aria-hidden="true"></div>
-    <Nav />
+  <div class="site-page kt-portfolio-home">
+    <PortfolioAtmosphere />
+    <Nav showMotion />
     <main id="main-content" tabindex="-1">
-      <section class="hero" id="top" data-hero-motion>
-        <div class="hero-gridline" aria-hidden="true"></div>
-        <div class="hero-aurora" aria-hidden="true"><span class="hero-orb hero-orb-one"></span><span class="hero-orb hero-orb-two"></span><span class="hero-trail hero-trail-one"></span><span class="hero-trail hero-trail-two"></span></div>
+      <section class="hero" id="top">
         <div class="hero-copy" data-reveal="left">
-          <p class="eyebrow"><i></i><strong class="eyebrow-brand">KT WIRZADE</strong><span>WINDOWS WIRZADE / VERSÃO PÚBLICA 1.0.2</span></p>
-          <span class="hero-chapter">01 / SYSTEM INTELLIGENCE</span>
-          <h1>Windows<br /><em>sob sua</em><br />leitura.</h1>
-          <p class="hero-lead">Um cockpit para entender o estado do seu sistema antes de mudar qualquer coisa. Leia, revise, aplique e mantenha a volta sempre visível.</p>
+          <p class="eyebrow"><Icon name="fa-cubes" /><strong class="eyebrow-brand">KT WIRZADE · PLAYBOOKS APBX</strong></p>
+          <h1>Windows<br /><em>sob sua<br />leitura.</em></h1>
+          <p class="hero-lead">Veja o que um playbook vai mudar no Windows antes de aplicar. Confira riscos e saiba quais mudanças podem ser revertidas.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/KT-TWEAKS/KT-WIRZADE/releases/download/v1.0.2/KT-WIRZADE-v1.0.2-win-x64.exe" target="_blank" rel="noopener"><i class="fas fa-download"></i> Baixar versão 1.0.2 <span>↗</span></a>
-            <a class="button button-ghost" href="#produto">Conhecer o produto <span>↓</span></a>
+            <a class="button button-primary" href={release.installer} target="_blank" rel="noopener"><Icon name="fa-download" /> Baixar v{release.version}</a>
+            <a class="button button-ghost" href="/docs">Ver documentação</a>
           </div>
           <div class="hero-note"><span class="note-dot"></span><span>Windows 10/11 x64</span><span>·</span><span>código aberto</span><span>·</span><span>PT-BR</span></div>
-          <div class="ecosystem-route" aria-label="Fluxo entre KT APBX e KT WIRZADE"><span><i class="fas fa-route" aria-hidden="true"></i> APBX → WIRZADE</span><small>encontre no catálogo, revise e aplique no app</small><a href="https://kt-tweaks-apbx.vercel.app" target="_blank" rel="noopener">Abrir catálogo <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+          <div class="ecosystem-route" aria-label="Fluxo entre KT APBX e KT WIRZADE"><span><Icon name="fa-route" /> APBX → WIRZADE</span><small>encontre no catálogo, revise e aplique no app</small><a href="https://kt-tweaks-apbx.vercel.app" target="_blank" rel="noopener">Abrir catálogo <Icon name="fa-arrow-up-right-from-square" /></a></div>
         </div>
         <div class="hero-visual" data-reveal="right">
-          <div class="visual-coordinate visual-coordinate-top" aria-hidden="true"><span>KT / CORE</span><i></i><span>LAT. 23.55</span></div>
-          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-          <div class="hero-scanline" aria-hidden="true"></div>
-          <figure class="app-window" data-tilt data-spotlight>
-            <img class="app-shot" src="/img/kt-wirzade-1.0.1.png" alt="Interface real do KT WIRZADE 1.0.2 com playbooks e estado do sistema" loading="eager" width="800" height="540" />
-            <figcaption class="visual-caption"><span>CAPTURA REAL / 1.0.2</span><span>KT WIRZADE</span></figcaption>
+          <figure class="app-window" data-spotlight>
+            <a class="kt-screenshot-link" href="/img/kt-wirzade-1.0.1.png" aria-label="Ampliar imagem do aplicativo" data-kt-open-screenshot>
+              <img class="app-shot" src="/img/kt-wirzade-1.0.1.png" alt="Interface do KT WIRZADE com playbooks e estado do sistema" loading="eager" decoding="async" width="802" height="540" />
+              <span class="kt-zoom-chip" aria-hidden="true">Ampliar interface</span>
+            </a>
+            <figcaption class="visual-caption"><span>INTERFACE DO APLICATIVO</span><span>KT WIRZADE</span></figcaption>
           </figure>
-          <div class="hero-data-rail" aria-hidden="true"><span><i></i> LOCAL FIRST</span><span><i></i> REVIEWABLE</span><span><i></i> RECOVERABLE</span></div>
-          <div class="visual-coordinate visual-coordinate-bottom" aria-hidden="true"><span>SAFE STATE</span><i></i><span>01 / 04</span></div>
-          <div class="hero-live-card" aria-label="Estado da release pública"><i class="fas fa-circle-check" aria-hidden="true"></i><span><small>PUBLIC RELEASE</small><b>1.0.2 · SHA-256 checked</b></span></div>
+          <dialog class="kt-shot-dialog" aria-labelledby="kt-shot-title" data-kt-screenshot-dialog>
+            <div class="kt-shot-header">
+              <h2 id="kt-shot-title">Interface do KT WIRZADE</h2>
+              <form method="dialog"><button class="kt-shot-close" autofocus>Fechar</button></form>
+            </div>
+            <img src="/img/kt-wirzade-1.0.1.png" alt="Captura ampliada do aplicativo KT WIRZADE" loading="lazy" decoding="async" width="802" height="540" />
+          </dialog>
+          <a class="kt-release-link" href={release.notes} target="_blank" rel="noopener">
+            <Icon name="fa-file-circle-check" />
+            <span>Release v{release.version} no GitHub</span>
+            <Icon name="fa-arrow-up-right-from-square" />
+          </a>
         </div>
       </section>
 
-      <section class="signal-strip" aria-label="Resumo do produto"><div><i class="fab fa-windows" aria-hidden="true"></i><b>10/11</b><span>Windows suportado</span></div><div><i class="fas fa-cubes" aria-hidden="true"></i><b>APBX</b><span>playbooks declarativos</span></div><div><i class="fas fa-clock-rotate-left" aria-hidden="true"></i><b>LOCAL</b><span>snapshots e histórico</span></div><div><i class="fas fa-code-branch" aria-hidden="true"></i><b>OPEN</b><span>código para revisar</span></div></section>
+      <section class="signal-strip" aria-label="Resumo do produto"><div><Icon name="fa-windows" /><b>10/11</b><span>Windows suportado</span></div><div><Icon name="fa-cubes" /><b>APBX</b><span>playbooks declarativos</span></div><div><Icon name="fa-clock-rotate-left" /><b>LOCAL</b><span>snapshots e histórico</span></div><div><Icon name="fa-code-branch" /><b>OPEN</b><span>código para revisar</span></div></section>
 
       <section class="section intro-section" id="produto">
-        <div class="section-heading" data-reveal="left"><p class="kicker">O PRODUTO / 01</p><h2>Uma camada de clareza entre você e o sistema.</h2><p>O KT WIRZADE não promete “mais FPS” por mágica. Ele mostra mudanças concretas, respeita confirmações e mantém o caminho de recuperação próximo da decisão.</p><a class="text-link" href="/docs">Explorar documentação <i class="fas fa-arrow-right"></i></a></div>
-        <div class="principle-list" data-reveal="right">{principles.map((item) => <article data-spotlight><span class="principle-icon"><i class={`fas ${item.icon}`} aria-hidden="true"></i></span><div><small class="principle-number">{item.number}</small><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div>
+        <div class="section-heading" data-reveal="left"><p class="kicker">O PRODUTO / 01</p><h2>Uma camada de clareza entre você e o sistema.</h2><p>O KT WIRZADE não promete “mais FPS” por mágica. Ele mostra mudanças concretas, respeita confirmações e mantém o caminho de recuperação próximo da decisão.</p><a class="text-link" href="/docs">Explorar documentação <Icon name="fa-arrow-right" /></a></div>
+        <div class="principle-list" data-reveal="right">{principles.map((item) => <article data-spotlight><span class="principle-icon"><Icon name={item.icon} /></span><div><small class="principle-number">{item.number}</small><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div>
       </section>
 
       <section class="section dark-section flow-showcase" id="como-funciona">
         <div class="section-heading light flow-heading" data-reveal="left">
           <div class="flow-kicker-line"><p class="kicker">FLUXO / 02</p><span class="flow-live"><i></i> MOTOR LOCAL</span></div>
-          <h2>Leia antes.<br /><em>Decida melhor.</em></h2>
+          <h2>Veja o que muda.<br /><em>Depois, decida.</em></h2>
           <p>O WIRZADE transforma um ajuste de sistema em uma sequência visível: primeiro você entende, depois confirma, e só então aplica.</p>
           <div class="flow-readout" aria-live="polite"><div><span class="flow-readout-dot"></span><small data-flow-status>ETAPA 01 / LEITURA DO SISTEMA</small></div><strong data-flow-headline>Nenhuma alteração começa sem contexto.</strong></div>
-          <div class="flow-mini-grid"><div><i class="fas fa-eye"></i><span><small>ANTES</small><b>ler</b></span></div><div><i class="fas fa-fingerprint"></i><span><small>DURANTE</small><b>registrar</b></span></div><div><i class="fas fa-rotate-left"></i><span><small>DEPOIS</small><b>recuperar</b></span></div></div>
-          <a class="text-link" href="/docs/fluxo-apbx">Abrir o mapa APBX completo <i class="fas fa-arrow-right"></i></a>
+          <div class="flow-mini-grid"><div><Icon name="fa-eye" /><span><small>ANTES</small><b>ler</b></span></div><div><Icon name="fa-fingerprint" /><span><small>DURANTE</small><b>registrar</b></span></div><div><Icon name="fa-rotate-left" /><span><small>DEPOIS</small><b>recuperar</b></span></div></div>
+          <a class="text-link" href="/docs/fluxo-apbx">Abrir o mapa APBX completo <Icon name="fa-arrow-right" /></a>
         </div>
         <div class="flow-interactive flow-console" data-reveal="right" data-spotlight>
-          <div class="flow-console-top"><span class="console-lights"><i></i><i></i><i></i></span><span>KT WIRZADE / CONTROL FLOW</span><b><i class="fas fa-circle-check"></i> READY</b></div>
+          <div class="flow-console-top"><span class="console-lights"><i></i><i></i><i></i></span><span>KT WIRZADE / CONTROL FLOW</span><b><Icon name="fa-circle-check" /> READY</b></div>
           <div class="flow-console-body">
             <div class="flow-rail" aria-hidden="true"><span class="flow-rail-track"></span><span class="flow-rail-fill" data-flow-progress></span></div>
-            <div class="flow-board" role="tablist" aria-label="Etapas do KT WIRZADE">{principles.map((item, index) => <button class:list={['flow-step', index === 0 && 'is-active']} type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`flow-panel-${index}`} data-flow-step={index}><span class="flow-step-index">0{index + 1}</span><span class="flow-step-copy"><span class="flow-step-top"><i class={`flow-icon fas ${item.icon}`} aria-hidden="true"></i><small>{index === 0 ? 'INPUT' : index === 1 ? 'REVIEW' : index === 2 ? 'APPLY' : 'RECOVERY'}</small></span><strong>{item.title}</strong><em>{item.text}</em></span><i class="flow-step-arrow fas fa-arrow-right" aria-hidden="true"></i></button>)}</div>
-             <div class="flow-detail" aria-live="polite">{flowDetails.map((detail, index) => <div id={`flow-panel-${index}`} class="flow-panel" data-flow-panel={index} role="tabpanel" hidden={index !== 0}><div class="flow-panel-head"><span class="flow-panel-icon"><i class={`fas ${principles[index].icon}`} aria-hidden="true"></i></span><div><span>{detail.label}</span><small>CHECKPOINT 0{index + 1} / 04</small></div></div><strong>{detail.text}</strong><p class="flow-panel-description">{detail.description}</p><div class="flow-panel-foot"><span><i class="fas fa-circle-check"></i> {detail.metric}</span><a href={detail.link}>{detail.action} <i class="fas fa-arrow-right"></i></a></div></div>)}</div>
+            <div class="flow-board" role="tablist" aria-label="Etapas do KT WIRZADE">{principles.map((item, index) => <button class:list={['flow-step', index === 0 && 'is-active']} type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`flow-panel-${index}`} data-flow-step={index}><span class="flow-step-index">0{index + 1}</span><span class="flow-step-copy"><span class="flow-step-top"><Icon name={item.icon} className="flow-icon" /><small>{index === 0 ? 'INPUT' : index === 1 ? 'REVIEW' : index === 2 ? 'APPLY' : 'RECOVERY'}</small></span><strong>{item.title}</strong><em>{item.text}</em></span><Icon name="fa-arrow-right" className="flow-step-arrow" /></button>)}</div>
+             <div class="flow-detail" aria-live="polite">{flowDetails.map((detail, index) => <div id={`flow-panel-${index}`} class="flow-panel" data-flow-panel={index} role="tabpanel" hidden={index !== 0}><div class="flow-panel-head"><span class="flow-panel-icon"><Icon name={principles[index].icon} /></span><div><span>{detail.label}</span><small>CHECKPOINT 0{index + 1} / 04</small></div></div><strong>{detail.text}</strong><p class="flow-panel-description">{detail.description}</p><div class="flow-panel-foot"><span><Icon name="fa-circle-check" /> {detail.metric}</span><a href={detail.link}>{detail.action} <Icon name="fa-arrow-right" /></a></div></div>)}</div>
           </div>
-          <div class="flow-console-foot"><span><i class="fas fa-lock"></i> execução local</span><span><i class="fas fa-wave-square"></i> estado sincronizado</span><span>APBX → WIRZADE</span></div>
+          <div class="flow-console-foot"><span><Icon name="fa-lock" /> execução local</span><span><Icon name="fa-wave-square" /> estado sincronizado</span><span>APBX → WIRZADE</span></div>
         </div>
       </section>
 
       <section class="section architecture-section" id="arquitetura">
         <div class="section-heading" data-reveal="left"><p class="kicker">ARQUITETURA / 03</p><h2>Quatro camadas.<br />Uma fronteira clara.</h2><p>A interface é apenas a parte visível. O restante existe para limitar o que pode acontecer e deixar evidências depois.</p></div>
-        <div class="layer-stack" data-reveal="right">{layers.map((layer) => <article data-spotlight><span class="layer-number">{layer.number}</span><div><small><i class={`fas ${layer.icon}`} aria-hidden="true"></i> {layer.label}</small><h3>{layer.title}</h3><p>{layer.text}</p></div><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></article>)}</div>
+        <div class="layer-stack" data-reveal="right">{layers.map((layer) => <article data-spotlight><span class="layer-number">{layer.number}</span><div><small><Icon name={layer.icon} /> {layer.label}</small><h3>{layer.title}</h3><p>{layer.text}</p></div><Icon name="fa-arrow-up-right-from-square" /></article>)}</div>
         <aside class="safety-card" data-reveal data-spotlight><span>REGRA CENTRAL</span><strong>A interface nunca envia comandos livres para o processo elevado.</strong><p>Operações protegidas possuem tipos e parâmetros limitados, confirmação nativa e verificação posterior.</p></aside>
       </section>
 
       <section class="section capability-section" id="recursos">
         <div class="section-heading" data-reveal><p class="kicker">RECURSOS / 04</p><h2>Ferramentas para trabalhar com intenção.</h2></div>
-        <div class="capability-grid">{capabilities.map(([icon, title, text], index) => <article data-reveal data-spotlight><span class="capability-icon"><i class={`fas ${icon}`} aria-hidden="true"></i></span><div><small>0{index + 1}</small><h3>{title}</h3><p>{text}</p></div></article>)}</div>
+        <div class="capability-grid">{capabilities.map(([icon, title, text], index) => <article data-reveal data-spotlight><span class="capability-icon"><Icon name={icon} /></span><div><small>0{index + 1}</small><h3>{title}</h3><p>{text}</p></div></article>)}</div>
       </section>
 
       <section class="section apbx-section" id="playbooks">
-        <div class="apbx-copy" data-reveal="left"><p class="kicker">APBX / 05</p><h2>Playbooks que você consegue abrir antes de executar.</h2><p>O formato APBX concentra a intenção de cada alteração em um pacote auditável. Use o catálogo público para descobrir versões e o KT WIRZADE para revisar e aplicar no computador.</p><div class="apbx-actions"><a class="button button-primary" href="https://kt-tweaks-apbx.vercel.app" target="_blank" rel="noopener">Abrir catálogo APBX <span>↗</span></a><a class="button button-ghost" href="https://kt-tweaks-apbx.vercel.app/comparar" target="_blank" rel="noopener">Comparar playbooks <span>↗</span></a><a class="text-link" href="/docs/apbx-developer">Ler sobre APBX <i class="fas fa-arrow-right"></i></a></div></div>
-         <div class="code-card" data-reveal="right"><div class="code-top"><span><i></i><i></i><i></i></span><small>playbook.apbx</small><b><i class="fas fa-circle-check"></i> APBX / REVIEW</b></div><pre><code><span class="code-comment"># uma alteração explícita e revisável</span>
-<span class="code-key">-</span> <span class="code-fn">!registryValue</span>:
-    <span class="code-prop">path</span>: <span class="code-string">HKLM\\Software\\Policies</span>
-    <span class="code-prop">value</span>: <span class="code-string">AllowTelemetry</span>
-    <span class="code-prop">data</span>: <span class="code-number">0</span>
-    <span class="code-prop">type</span>: <span class="code-string">REG_DWORD</span>
-<span class="code-key">-</span> <span class="code-fn">!service</span>:
-    <span class="code-prop">name</span>: <span class="code-string">DiagTrack</span>
- <span class="code-prop">operation</span>: <span class="code-string">disable</span></code></pre><div class="code-foot"><span><i></i> schema válido</span><span><i class="fas fa-eye"></i> 2 operações · somente leitura</span><span>SHA-256 / checked</span></div></div>
+        <div class="apbx-copy" data-reveal="left">
+          <p class="kicker">PLAYBOOKS APBX</p>
+          <h2>Abra antes de aplicar.</h2>
+          <p>Um playbook pode alterar o Registro, serviços e outras configurações do Windows. No WIRZADE, você confere a lista antes de decidir o que instalar.</p>
+          <div class="apbx-actions">
+            <a class="button button-primary" href="https://kt-tweaks-apbx.vercel.app" target="_blank" rel="noopener">Abrir catálogo APBX</a>
+            <a class="text-link" href="/docs/fluxo-apbx">Ver o fluxo de revisão <Icon name="fa-arrow-right" /></a>
+            <a class="text-link" href="https://kt-tweaks-apbx.vercel.app/comparar" target="_blank" rel="noopener">Comparar playbooks <Icon name="fa-arrow-up-right-from-square" /></a>
+          </div>
+        </div>
+        <ApbxReview />
       </section>
 
-      <section class="section documentation-section" id="documentacao"><div class="doc-card" data-reveal data-spotlight><div><p class="kicker">GUIA / 06</p><h2>Não aplique no escuro.</h2><p>Veja o fluxo público APBX → WIRZADE, instalação, limites de rollback, modo ISO, segurança, perguntas frequentes e desenvolvimento.</p></div><div class="doc-links"><a href="/docs/fluxo-apbx"><span>01</span> Fluxo APBX <i class="fas fa-arrow-right"></i></a><a href="/docs"><span>02</span> Visão geral <i class="fas fa-arrow-right"></i></a><a href="/docs/seguranca"><span>03</span> Segurança <i class="fas fa-arrow-right"></i></a><a href="/docs/developer"><span>04</span> Guia developer <i class="fas fa-arrow-right"></i></a></div></div></section>
+      <section class="section documentation-section" id="documentacao"><div class="doc-card" data-reveal data-spotlight><div><p class="kicker">GUIA / 06</p><h2>Não aplique no escuro.</h2><p>Veja o fluxo público APBX → WIRZADE, instalação, limites de rollback, modo ISO, segurança, perguntas frequentes e desenvolvimento.</p></div><div class="doc-links"><a href="/docs/fluxo-apbx"><span>01</span> Fluxo APBX <Icon name="fa-arrow-right" /></a><a href="/docs"><span>02</span> Visão geral <Icon name="fa-arrow-right" /></a><a href="/docs/seguranca"><span>03</span> Segurança <Icon name="fa-arrow-right" /></a><a href="/docs/developer"><span>04</span> Guia developer <Icon name="fa-arrow-right" /></a></div></div></section>
 
-       <section class="download-band" id="download" data-reveal><div><p class="kicker">RELEASE PÚBLICA / 1.0.2</p><h2>Seu sistema continua sendo seu.</h2><p>Baixe pela release oficial, confira a origem e leia o playbook antes de executar.</p></div><a class="button button-dark" href="https://github.com/KT-TWEAKS/KT-WIRZADE/releases/download/v1.0.2/KT-WIRZADE-v1.0.2-win-x64.exe" target="_blank" rel="noopener">Baixar para Windows <span>↗</span></a></section>
+       <section class="download-band" id="download" data-reveal><div><p class="kicker">RELEASE PÚBLICA / {release.version}</p><h2>Seu sistema continua sendo seu.</h2><p>Baixe pela release oficial, confira a origem e leia o playbook antes de executar.</p></div><a class="button button-dark" href={release.installer} target="_blank" rel="noopener">Baixar para Windows <Icon name="fa-arrow-up-right-from-square" /></a></section>
 
        <section class="section transparency-section" id="transparencia">
-         <div class="section-heading" data-reveal="left"><p class="kicker">TRANSPARÊNCIA / 07</p><h2>O que mudou.<br /><em>O que você aceita.</em></h2><p>Changelog e termos de uso agora ficam visíveis na própria página do KT WIRZADE, no mesmo fluxo do produto e sem esconder decisões importantes em caminhos separados.</p><div class="transparency-actions"><a class="text-link" href="#changelog">Ver novidades <i class="fas fa-arrow-down"></i></a><a class="text-link" href="#termos">Ler os termos <i class="fas fa-arrow-down"></i></a></div></div>
+         <div class="section-heading" data-reveal="left"><p class="kicker">TRANSPARÊNCIA / 07</p><h2>O que mudou.<br /><em>O que você aceita.</em></h2><p>Changelog e termos de uso agora ficam visíveis na própria página do KT WIRZADE, no mesmo fluxo do produto e sem esconder decisões importantes em caminhos separados.</p><div class="transparency-actions"><a class="text-link" href="#changelog">Ver novidades <Icon name="fa-arrow-down" /></a><a class="text-link" href="#termos">Ler os termos <Icon name="fa-arrow-down" /></a></div></div>
          <div class="transparency-grid">
-           <article class="transparency-card" id="changelog" data-reveal data-spotlight><div class="transparency-card-top"><span class="kicker"><i class="fas fa-clock-rotate-left"></i> HISTÓRICO</span><span class="transparency-status">1.0.2 / ATUAL</span></div><h3>Changelog do KT WIRZADE</h3><p>Uma visão rápida das mudanças públicas, antes de abrir o histórico completo.</p><ul><li><i class="fas fa-check"></i> estabilidade do fluxo APBX e da execução local</li><li><i class="fas fa-check"></i> interface com leitura, progresso e recuperação</li><li><i class="fas fa-check"></i> release oficial com verificação de origem</li></ul><a class="text-link" href="/changelog">Abrir changelog completo <i class="fas fa-arrow-right"></i></a></article>
-           <article class="transparency-card legal" id="termos" data-reveal data-spotlight><div class="transparency-card-top"><span class="kicker"><i class="fas fa-scale-balanced"></i> USO RESPONSÁVEL</span><span class="transparency-status">LEIA ANTES</span></div><h3>Termos e limites</h3><p>O app mostra o que será feito, mas toda alteração de sistema exige revisão, backup e decisão consciente.</p><ul><li><i class="fas fa-check"></i> você confirma cada playbook antes da aplicação</li><li><i class="fas fa-check"></i> rollback depende do tipo de operação e do snapshot</li><li><i class="fas fa-check"></i> releases verificadas não substituem sua análise local</li></ul><a class="text-link" href="/docs/termos">Ler termos completos <i class="fas fa-arrow-right"></i></a></article>
+           <article class="transparency-card" id="changelog" data-reveal data-spotlight><div class="transparency-card-top"><span class="kicker"><Icon name="fa-clock-rotate-left" /> HISTÓRICO</span><span class="transparency-status">{release.version} / ATUAL</span></div><h3>Changelog do KT WIRZADE</h3><p>Uma visão rápida das mudanças públicas, antes de abrir o histórico completo.</p><ul><li><Icon name="fa-check" /> estabilidade do fluxo APBX e da execução local</li><li><Icon name="fa-check" /> interface com leitura, progresso e recuperação</li><li><Icon name="fa-check" /> release oficial com verificação de origem</li></ul><a class="text-link" href="/changelog">Abrir changelog completo <Icon name="fa-arrow-right" /></a></article>
+           <article class="transparency-card legal" id="termos" data-reveal data-spotlight><div class="transparency-card-top"><span class="kicker"><Icon name="fa-scale-balanced" /> USO RESPONSÁVEL</span><span class="transparency-status">LEIA ANTES</span></div><h3>Termos e limites</h3><p>Leia as ações do playbook e faça um backup antes de modificar o sistema.</p><ul><li><Icon name="fa-check" /> você confirma cada playbook antes da aplicação</li><li><Icon name="fa-check" /> rollback depende do tipo de operação e do snapshot</li><li><Icon name="fa-check" /> releases verificadas não substituem sua análise local</li></ul><a class="text-link" href="/docs/termos">Ler termos completos <Icon name="fa-arrow-right" /></a></article>
          </div>
        </section>
+      <section class="section kt-faq-section" id="perguntas">
+        <div class="section-heading" data-reveal>
+          <p class="kicker">PRIMEIROS PASSOS</p>
+          <h2>Antes de aplicar.</h2>
+          <p>Respostas rápidas pra decidir se o WIRZADE serve pro seu caso.</p>
+        </div>
+        <div class="kt-faq-list" data-reveal>
+          <details><summary><Icon name="fa-cubes" /> O que é um playbook APBX?</summary><p>É um pacote com ações para o Windows. O WIRZADE lê o pacote e mostra suas ações, requisitos e avisos antes da sua confirmação. <a href="/docs/fluxo-apbx">Veja o fluxo APBX</a>.</p></details>
+          <details><summary><Icon name="fa-rotate-left" /> Dá pra desfazer tudo?</summary><p>Não. A reversão depende do tipo de operação e do snapshot disponível. Confira os limites e mantenha um backup por fora. <a href="/docs/rollback">Leia o guia de recuperação</a>.</p></details>
+          <details><summary><Icon name="fa-shield-halved" /> Como confiro o download?</summary><p>Use a <a href={release.notes}>release oficial no GitHub</a>, confira a origem do arquivo e leia os avisos antes de executar. <a href="/docs/seguranca">Abra o guia de segurança</a>.</p></details>
+        </div>
+      </section>
+
     </main>
-    <Footer />
+    <Footer>
+      <div class="kt-credit">
+        <a class="kt-signature-lockup" href="https://kelvenapk.github.io/kelvenapk/" aria-label="Portfólio de kelvenapk" data-kt-draw-signature>
+          <KelvenSignature className="kt-credit-signature" />
+        </a>
+      </div>
+    </Footer>
   </div>
   <script is:inline src="/js/main.js"></script>
-  <script type="module" src="/js/hero-motion.js"></script>
 </BaseLayout>

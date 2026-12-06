@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 ---
 
@@ -15,7 +16,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
 
   <h2>Perguntas frequentes</h2>
   <div class="faq-toolbar">
-    <label class="faq-search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><input id="faq-search" data-faq-search type="search" placeholder="Buscar uma pergunta..." autocomplete="off" /></label>
+    <label class="faq-search"><Icon name="fa-magnifying-glass" /><input id="faq-search" data-faq-search type="search" placeholder="Buscar uma pergunta..." autocomplete="off" /></label>
     <span id="faq-count" class="faq-count" aria-live="polite">11 perguntas visíveis</span>
   </div>
 
@@ -63,7 +64,7 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
     <summary>Posso criar ou revisar meus próprios playbooks?</summary>
     <div class="faq-a">Sim. A documentação pública explica a estrutura e os tipos de ação aceitos. Revise o conteúdo no APBX Developer e teste primeiro em um ambiente recuperável.</div>
   </details>
-  <div class="faq-empty" data-faq-empty hidden><i class="fas fa-filter-circle-xmark"></i><b>Nenhuma pergunta encontrada.</b><span>Tente outro termo, como “rollback”, “ISO” ou “developer”.</span></div>
+  <div class="faq-empty" data-faq-empty hidden><Icon name="fa-filter-circle-xmark" /><b>Nenhuma pergunta encontrada.</b><span>Tente outro termo, como “rollback”, “ISO” ou “developer”.</span></div>
 
   <h2>Como pedir suporte</h2>
   <ol>
@@ -76,16 +77,16 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
   <div class="profile-grid">
     <a class="profile-card" href="https://github.com/KT-TWEAKS" target="_blank" rel="noopener">
       <img class="profile-avatar" src="https://avatars.githubusercontent.com/KT-TWEAKS?s=240" alt="Avatar da organização KT TWEAKS" loading="lazy" decoding="async" />
-      <span><small>ORGANIZAÇÃO</small><h4>KT TWEAKS</h4><p>Issues, releases e projetos públicos.</p></span><i class="fab fa-github"></i>
+      <span><small>ORGANIZAÇÃO</small><h4>KT TWEAKS</h4><p>Issues, releases e projetos públicos.</p></span><Icon name="fa-github" />
     </a>
     <a class="profile-card" href="https://github.com/kelvenapk" target="_blank" rel="noopener">
       <img class="profile-avatar" src="https://avatars.githubusercontent.com/kelvenapk?s=240" alt="Foto pública do perfil kelvenapk" loading="lazy" decoding="async" />
-      <span><small>MANTENEDOR</small><h4>kelvenapk</h4><p>Perfil do criador e mantenedor do produto.</p></span><i class="fab fa-github"></i>
+      <span><small>MANTENEDOR</small><h4>kelvenapk</h4><p>Perfil do criador e mantenedor do produto.</p></span><Icon name="fa-github" />
     </a>
   </div>
 
   <nav class="pager">
-    <a href="/docs/seguranca"><span class="dir">Anterior</span><i class="fas fa-arrow-left"></i> <span class="name">Antivírus &amp; segurança</span></a>
-    <a class="next" href="/changelog"><span class="dir">Próximo</span><span class="name">Changelog do produto <i class="fas fa-arrow-right"></i></span></a>
+    <a href="/docs/seguranca"><span class="dir">Anterior</span><Icon name="fa-arrow-left" /> <span class="name">Antivírus &amp; segurança</span></a>
+    <a class="next" href="/changelog"><span class="dir">Próximo</span><span class="name">Changelog do produto <Icon name="fa-arrow-right" /></span></a>
   </nav>
 </DocsLayout>

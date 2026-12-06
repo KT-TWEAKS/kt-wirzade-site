@@ -1,4 +1,6 @@
 ---
+import { release } from '../data/release';
+import Icon from '../components/Icon.astro';
 import '../styles/docs.css';
 
 interface Props {
@@ -26,50 +28,49 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://kt-wirzade-site.vercel
 <meta property="og:url" content={canonicalUrl}>
 <link rel="canonical" href={canonicalUrl}>
 <link rel="icon" href="/img/logo-purple-star.png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body data-page={page}>
 
 <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
 
-<a class="site-banner" href="/"><i class="fas fa-arrow-left"></i> Voltar ao site principal <span>· KT WIRZADE — molde o Windows do seu jeito</span></a>
+<a class="site-banner" href="/"><Icon name="fa-arrow-left" /> Voltar ao site principal <span>· KT WIRZADE</span></a>
 
 <div class="layout">
 <aside class="sidebar" id="docs-sidebar">
   <div class="brand">
-    <div class="brand-badge">KW</div>
-    <div><div class="brand-name">KT WIRZADE</div><div class="brand-sub">Documentação · v1.0.2</div></div>
+    <div class="brand-badge"><img src="/img/logo-purple-star.png" alt="" width="32" height="32"></div>
+    <div><div class="brand-name">KT WIRZADE</div><div class="brand-sub">Documentação · v{release.version}</div></div>
   </div>
   <nav>
     <div class="nav-group">
       <div class="nav-title">Início</div>
       <ul>
-        <li><a class="nav-link" data-nav="index" href="/docs"><i class="fas fa-home"></i> Visão geral</a></li>
-        <li><a class="nav-link" data-nav="instalar" href="/docs/instalar-playbooks"><i class="fas fa-rocket"></i> Instalar playbooks</a></li>
-        <li><a class="nav-link" data-nav="fluxo" href="/docs/fluxo-apbx"><i class="fas fa-route"></i> Fluxo APBX</a></li>
-        <li><a class="nav-link" data-nav="changelog" href="/changelog"><i class="fas fa-list"></i> Changelog do produto</a></li>
+        <li><a class="nav-link" data-nav="index" href="/docs"><Icon name="fa-home" /> Visão geral</a></li>
+        <li><a class="nav-link" data-nav="instalar" href="/docs/instalar-playbooks"><Icon name="fa-rocket" /> Instalar playbooks</a></li>
+        <li><a class="nav-link" data-nav="fluxo" href="/docs/fluxo-apbx"><Icon name="fa-route" /> Fluxo APBX</a></li>
+        <li><a class="nav-link" data-nav="changelog" href="/changelog"><Icon name="fa-list" /> Changelog do produto</a></li>
       </ul>
     </div>
     <div class="nav-group">
       <div class="nav-title">Recursos</div>
       <ul>
-        <li><a class="nav-link" data-nav="rollback" href="/docs/rollback"><i class="fas fa-rotate-left"></i> Rollback</a></li>
-        <li><a class="nav-link" data-nav="iso" href="/docs/modo-iso"><i class="fas fa-compact-disc"></i> Modo ISO</a></li>
-        <li><a class="nav-link" data-nav="apbx" href="/docs/apbx-developer"><i class="fas fa-code"></i> APBX Developer</a></li>
+        <li><a class="nav-link" data-nav="rollback" href="/docs/rollback"><Icon name="fa-rotate-left" /> Rollback</a></li>
+        <li><a class="nav-link" data-nav="iso" href="/docs/modo-iso"><Icon name="fa-compact-disc" /> Modo ISO</a></li>
+        <li><a class="nav-link" data-nav="apbx" href="/docs/apbx-developer"><Icon name="fa-code" /> APBX Developer</a></li>
       </ul>
     </div>
     <div class="nav-group">
       <div class="nav-title">Desenvolvimento</div>
       <ul>
-        <li><a class="nav-link" data-nav="developer" href="/docs/developer"><i class="fas fa-terminal"></i> Guia developer</a></li>
+        <li><a class="nav-link" data-nav="developer" href="/docs/developer"><Icon name="fa-terminal" /> Guia developer</a></li>
       </ul>
     </div>
     <div class="nav-group">
       <div class="nav-title">Segurança &amp; Ajuda</div>
       <ul>
-        <li><a class="nav-link" data-nav="seguranca" href="/docs/seguranca"><i class="fas fa-shield-halved"></i> Antivírus &amp; segurança</a></li>
-        <li><a class="nav-link" data-nav="faq" href="/docs/faq"><i class="fas fa-circle-question"></i> FAQ &amp; suporte</a></li>
-        <li><a class="nav-link" data-nav="termos" href="/docs/termos"><i class="fas fa-scale-balanced"></i> Termos e limites</a></li>
+        <li><a class="nav-link" data-nav="seguranca" href="/docs/seguranca"><Icon name="fa-shield-halved" /> Antivírus &amp; segurança</a></li>
+        <li><a class="nav-link" data-nav="faq" href="/docs/faq"><Icon name="fa-circle-question" /> FAQ &amp; suporte</a></li>
+        <li><a class="nav-link" data-nav="termos" href="/docs/termos"><Icon name="fa-scale-balanced" /> Termos e limites</a></li>
       </ul>
     </div>
   </nav>
@@ -84,7 +85,7 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://kt-wirzade-site.vercel
 </main>
 </div>
 
-<button class="menu-toggle" type="button" aria-label="Abrir menu da documentação" aria-controls="docs-sidebar" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+<button class="menu-toggle" type="button" aria-label="Abrir menu da documentação" aria-controls="docs-sidebar" aria-expanded="false"><Icon name="fa-bars" className="kt-doc-menu-open" /><Icon name="fa-xmark" className="kt-doc-menu-close" /></button>
 <script is:inline>
 /* KT WIRZADE Docs públicos — interações */
 (function () {
@@ -107,11 +108,6 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://kt-wirzade-site.vercel
       sidebar.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Fechar menu da documentação" : "Abrir menu da documentação");
-      var icon = toggle.querySelector("i");
-      if (icon) {
-        icon.classList.toggle("fa-bars", !open);
-        icon.classList.toggle("fa-xmark", open);
-      }
     }
     toggle.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -143,7 +139,7 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://kt-wirzade-site.vercel
       var text = pre.textContent || "";
       function done() {
         var old = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check"></i> Copiado';
+        btn.textContent = 'Copiado';
         setTimeout(function () { btn.innerHTML = old; }, 1600);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
